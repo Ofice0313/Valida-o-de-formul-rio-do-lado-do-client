@@ -1,9 +1,27 @@
 // INTRODUÇÃO À VALIDAÇÃO DE FORMULÁRIOS
+
+// usuario
+document.querySelector('input[name="usuario"]').addEventListener('keyup', () => {
+    if(document.querySelector('input[name="usuario"] + span') !== null){
+        document.querySelector('input[name="usuario"] + span').remove();
+    }
+})
+
+// senha
+document.querySelector('input[name="senha"]').addEventListener('keyup', () => {
+    if(document.querySelector('input[name="senha"] + span') !== null){
+        document.querySelector('input[name="senha"] + span').remove();
+    }
+})
+
 document.formulario_login.addEventListener('submit', (event) => {
     //buscar valores dos campos
     let usuario = event.target.usuario.value;
     let senha = event.target.senha.value;
     let submit = true;
+
+    //remover erros anteriores
+    document.querySelectorAll('.error').forEach(e => e.remove());
 
     //validar usuario
     if(usuario === ""){
@@ -27,8 +45,6 @@ document.formulario_login.addEventListener('submit', (event) => {
     // verificar se o formulario pode ser submetido
     if(!submit){
         event.preventDefault();
-        setTimeout(() => {
-            document.querySelectorAll(".error").forEach(e => e.remove());
-        }, 2000);
+        
     }
 })
